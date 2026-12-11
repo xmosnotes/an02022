@@ -20,7 +20,7 @@ pipeline {
         )
         string(
             name: 'INFR_APPS_VERSION',
-            defaultValue: 'feature/app-note-development-repo',
+            defaultValue: 'v4.0.0',
             description: 'The infr_apps version'
         )
     }
