@@ -70,6 +70,10 @@ void pll_bypass_on(void) {
     #define PLL_VAL_BYPASS   0xD0000000  // No reset, no lock wait, bypass-enable
     setps(XS1_PS_XCORE_CTRL0,0x10);
     read_sswitch_reg(get_local_tile_id(), XS1_SSWITCH_PLL_CTL_NUM, &pllCtrlVal);
+    // Keep the frequency settings; each write supplies its own control bits.
+    pllCtrlVal &= (XS1_SS_PLL_CTL_POST_DIVISOR_MASK |
+                   XS1_SS_PLL_CTL_FEEDBACK_MUL_MASK |
+                   XS1_SS_PLL_CTL_INPUT_DIVISOR_MASK);
     write_pswitch_reg(get_local_tile_id(), XS1_PSWITCH_PLL_CLK_DIVIDER_NUM, 0);
     write_sswitch_reg(get_local_tile_id(), XS1_SSWITCH_PLL_CTL_NUM,
                           pllCtrlVal          | PLL_VAL_BYPASS);
