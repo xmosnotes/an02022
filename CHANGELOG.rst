@@ -4,8 +4,8 @@ an02022 change log
 1.2.0
 -----
 
-  * FIXED:     Description of frequencies and dividers
-  * FIXED:     Bit 27 must be set not cleared to enable the Secondary PLL (#13)
+  * FIXED:     Described the reference clock and corrected the diagram (#9, #10)
+  * FIXED:     Corrected the Secondary PLL enable polarity (#13, #14)
   * FIXED:     The hex values to set the Secondary PLL
   * FIXED:     XN oscillator frequency set to 24 MHz to match XK-EVK-XU316 (#21)
   * FIXED:     Secondary PLL examples now use VCO frequencies within the
@@ -15,9 +15,12 @@ an02022 change log
   * FIXED:     Aligned the 12 MHz oscillator example's PLL settings with a 500
     MHz output (#27)
   * FIXED:     Corrected the application clock divider to divide by four (#28)
+  * FIXED:     Corrected the heading of the 250 MHz tile clock example (#29)
   * FIXED:     Cleared the full feedback field in the system PLL bypass example,
-    stopped forcing JTAG boot, and masked saved control bits
-  * FIXED:     Encoded fractional PLL divider counts as count minus one
+    stopped forcing JTAG boot, and masked saved control bits (#20, #22)
+  * FIXED:     Encoded fractional PLL divider counts as count minus one (#24)
+  * CHANGED:   Clarified the clock divider prerequisites and explained that the
+    example snippets are intended to run independently (#23, #26)
   * FIXED:     Corrected the REFDIV reset value and boot reference clocks (#32)
 
 1.1.0
