@@ -18,6 +18,7 @@ an02022 change log
   * FIXED:     Cleared the full feedback field in the system PLL bypass example,
     stopped forcing JTAG boot, and masked saved control bits
   * FIXED:     Encoded fractional PLL divider counts as count minus one
+  * FIXED:     Corrected the REFDIV reset value and boot reference clocks (#32)
 
 1.1.0
 -----

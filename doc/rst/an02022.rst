@@ -26,9 +26,9 @@ to derive:
 * the switch clock, the switch can run at an integer divide of the system
   clock;
 
-* the reference clock, which is a 100 MHz clock source that programs can
-  use as their wall clock or a base-clock for input and output. The
-  reference clock is an integer division of the system clock; and
+* the reference clock, which programs can use as their wall clock or a
+  base-clock for input and output. The reference clock is an integer
+  division of the system clock and is typically configured to 100 MHz; and
 
 * clocks for MIPI and LPDDR (if used), both of which are also an integer
   division of the system clock
@@ -308,9 +308,9 @@ reference clock:
 ======= ======== ===== ==============================================
 Field   Bits     Reset Description
 ======= ======== ===== ==============================================
-REFDIV  15:0     4     Reference clock divider = REFDIV+1.
-                       The reset value produces 100MHz for a
-                       500MHz system clock
+REFDIV  15:0     3     Reference clock divider = REFDIV+1.
+                       The reset value produces 100 MHz for a
+                       400 MHz system clock.
 ======= ======== ===== ==============================================
 
 
@@ -346,16 +346,17 @@ allows the divider to be used, which is achieved by calling::
 
   setps(XS1_PS_XCORE_CTRL0, 0x10)
 
-The following sections show examples of setting the PLL to different values.
+The following examples set the system PLL to 500 MHz without configuring
+the reference clock divider. For a 100 MHz reference clock at 500 MHz,
+set *REFDIV* to *4*.
 
 24MHz oscillator
 ================
 
-For the initial boot, the system clock will be 400MHz with an 80 MHz
-reference clock. To get the xCORE to 500MHz the following are required:
-*R* = 0, *F* = 124, *OD* = 2. Write *0x01007C00* to `SSCTRL`,
-`PLL_CTRL` (0x6) register to bring the PLL output up to, for example, 500MHz, with code
-similar to the following:
+At reset, before software configures the clocks, the system clock is
+400 MHz and the reference clock is 100 MHz. To get the xCORE to 500 MHz,
+set *R* = 0, *F* = 124, and *OD* = 2. Write *0x01007C00* to the `SSCTRL`
+`PLL_CTRL` register (0x6), as shown below:
 
 .. literalinclude:: ../../app_an02022/src/main.c
   :start-after: // Flip system clock to new value 24 on reset start
@@ -365,10 +366,10 @@ similar to the following:
 12MHz oscillator
 ================
 
-For the initial boot, the system clock will be 200MHz, with a 40 MHz
-reference clock. The following are required: *R* = 0, *F* = 249, *OD*
-= 2. Write *0x0100F900* to *SSCTRL*, *PLL_CTRL* (0x6) register to
-bring the PLL output up to 500MHz, with code similar to the following:
+At reset, before software configures the clocks, the system clock is
+200 MHz and the reference clock is 50 MHz. To get the xCORE to 500 MHz,
+set *R* = 0, *F* = 249, and *OD* = 2. Write *0x0100F900* to the `SSCTRL`
+`PLL_CTRL` register (0x6), as shown below:
 
 .. literalinclude:: ../../app_an02022/src/main.c
   :start-after: // Flip system clock to new value 12 on reset start
