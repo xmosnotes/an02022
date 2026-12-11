@@ -8,6 +8,10 @@ an02022 change log
   * FIXED:     Bit 27 must be set not cleared to enable the Secondary PLL (#13)
   * FIXED:     The hex values to set the Secondary PLL
   * FIXED:     XN oscillator frequency set to 24 MHz to match XK-EVK-XU316 (#21)
+  * FIXED:     Secondary PLL examples now use VCO frequencies within the specified range (#19)
+  * FIXED:     Removed the lower-jitter example that did not produce 24.576 MHz (#25)
+  * FIXED:     Aligned the 12 MHz oscillator example's PLL settings with a 500 MHz output (#27)
+  * FIXED:     Corrected the application clock divider to divide by four (#28)
 
 1.1.0
 -----
