@@ -541,7 +541,7 @@ output frequency of 24.576 MHz. A multiplier of 768 (3 *
 2^8), and a divider of 625 is required. A division by 625 cannot be achieved given the
 limitations of the PLL. Also, an output frequency of 24.576 MHz cannot be
 achieved directly: because the maximum output divider is 8 this would be a
-VCO frequency of at least 196.608 MHz which is too low.
+VCO frequency of at most 196.608 MHz which is too low.
 
 To solve the latter problem first we will create a clock of 4 x 24.576 =
 98.304 MHz. We can then use the application clock divider to divide it by
